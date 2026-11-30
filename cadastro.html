@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro | Compra Fácil</title>
+    <!-- Fontes do Google: Bricolage Grotesque (títulos), Work Sans (texto), IBM Plex Mono (números) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@400;600&family=Work+Sans:wght@400;600&display=swap" />
+    <!-- mesmo visual da tela de login -->
+    <link rel="stylesheet" href="../css/login.css" />
+  </head>
+  <body>
+    <main class="login-conteiner">
+      <header class="header-content">
+        <img src="../img/carrinho.png" alt="Logo do Compra Fácil" class="cart-icon" />
+        <h1>Criar conta no <span>Compra Fácil</span></h1>
+        <p>Depois do cadastro você cria a sua família ou espera alguém da família adicionar o seu e-mail.</p>
+      </header>
+
+      <!-- Cadastro de usuário (RF01): nome, e-mail e senha -->
+      <form class="login-car" id="form-cadastro">
+        <div class="input-group">
+          <label for="nome">Seu nome</label>
+          <input id="nome" placeholder="Ex: Ana Silva" required />
+        </div>
+        <div class="input-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="voce@email.com" required />
+        </div>
+        <div class="input-group">
+          <label for="senha">Senha (mínimo 4 caracteres)</label>
+          <input type="password" id="senha" minlength="4" required />
+        </div>
+        <div class="input-group">
+          <label for="confirmacao">Repita a senha</label>
+          <input type="password" id="confirmacao" minlength="4" required />
+        </div>
+        <p id="erro" class="erro" hidden></p>
+        <button type="submit" class="btn-submit">Cadastrar</button>
+        <div class="card-footer">
+          <a href="../../index.html" class="link-register">Já tenho conta</a>
+        </div>
+      </form>
+    </main>
+
+    <script src="../../data/dados-iniciais.js"></script>
+    <script src="../js/armazenamento.js"></script>
+    <script src="../js/sessao.js"></script>
+    <script src="../js/calculos.js"></script>
+    <script src="../js/cadastro.js"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+// Ícone de cada produto, procurado pelo nome.
+// Os ícones são do Google (Material Symbols): https://fonts.google.com/icons
+// Para acrescentar um produto: "nome sem acento em minúsculas": "nome_do_icone_no_google",
+// (o desenho precisa existir em desenhos-icones.js; se não existir, aparece o carrinho)
+const ICONES_PRODUTOS = {
+  arroz: "rice_bowl",
+  feijao: "grain",
+  macarrao: "ramen_dining",
+  pao: "bakery_dining",
+  leite: "local_drink",
+  ovo: "egg",
+  ovos: "egg",
+  cafe: "coffee",
+  carne: "outdoor_grill",
+  frango: "kebab_dining",
+  peixe: "set_meal",
+  banana: "nutrition",
+  maca: "nutrition",
+  laranja: "nutrition",
+  uva: "nutrition",
+  limao: "nutrition",
+  alface: "eco",
+  agua: "water_drop",
+  suco: "local_drink",
+  refrigerante: "local_drink",
+  cerveja: "sports_bar",
+  vinho: "wine_bar",
+  chocolate: "cookie",
+  biscoito: "cookie",
+  bolacha: "cookie",
+  bolo: "cake",
+  sorvete: "icecream",
+  pizza: "local_pizza",
+  detergente: "cleaning_services",
+  sabao: "soap",
+  sabonete: "soap",
+  shampoo: "sanitizer",
+  "pasta de dente": "dentistry",
+  escova: "dentistry",
+};
+
+// Ícone usado quando o nome do produto não está na lista acima
+const ICONES_CATEGORIAS = {
+  Mercearia: "shopping_basket",
+  Hortifrúti: "nutrition",
+  Laticínios: "local_drink",
+  Carnes: "outdoor_grill",
+  Limpeza: "cleaning_services",
+  Higiene: "sanitizer",
+  Outros: "shopping_cart",
+};

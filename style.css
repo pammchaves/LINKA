@@ -1,0 +1,514 @@
+/* Estilo das telas pós-login (Lista, Histórico, Dashboard, Minha Família).
+   Ideia visual: papel de caderno de lista de compras + nota fiscal de mercado. */
+
+/* Cores e fontes usadas no site inteiro: mudar aqui muda em todas as telas */
+:root {
+  --papel: #f4efe4;          /* fundo da página, papel amarelado */
+  --folha: #fffdf8;          /* folha do caderno */
+  --tinta: #1f2a24;          /* texto principal, quase preto esverdeado */
+  --tinta-suave: #6f6a5e;    /* textos secundários */
+  --linha: #d9d1c0;          /* linhas e contornos */
+  --pauta: #e8e1d2;          /* linhas da pauta do caderno */
+  --margem: #d98b7a;         /* linha vermelha da margem do caderno */
+  --verde: #2f6b3a;          /* cor principal: verde de feira */
+  --verde-escuro: #234f2b;
+  --tomate: #b8432c;         /* botão Remover */
+  --fonte-titulo: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  --fonte-texto: "Work Sans", "Segoe UI", Arial, sans-serif;
+  --fonte-numero: "IBM Plex Mono", Consolas, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* TOPO: nome do site + menu */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 16px 14px;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.topo h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.topo h1 span {
+  color: var(--verde);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.menu a {
+  color: var(--tinta-suave);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+  color: var(--tinta);
+}
+
+/* link da tela em que a pessoa está: sublinhado verde */
+.menu a.ativo {
+  color: var(--tinta);
+  border-bottom-color: var(--verde);
+  font-weight: 600;
+}
+
+/* CONTEÚDO DA TELA */
+.conteudo {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+
+.conteudo h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.conteudo h3 {
+  font-size: 1.2rem;
+  margin: 32px 0 10px;
+}
+
+/* folha de papel (usada na lista, no histórico e nos blocos do dashboard) */
+.caixa {
+  background-color: var(--folha);
+  border: 1px solid var(--linha);
+  padding: 20px;
+}
+
+/* FORMULÁRIO DE NOVO PRODUTO */
+.form-produto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 18px;
+  margin-bottom: 4px;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.form-produto #campo-nome {
+  flex: 1 1 200px;
+}
+
+.form-produto #campo-quantidade {
+  width: 80px;
+}
+
+input,
+select {
+  padding: 9px 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--linha);
+  border-radius: 3px;
+  color: var(--tinta);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--verde);
+  outline-offset: 1px;
+}
+
+input::placeholder {
+  color: #a39d8f;
+}
+
+/* BOTÕES */
+button {
+  padding: 9px 16px;
+  background-color: var(--verde);
+  border: none;
+  border-radius: 3px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--verde-escuro);
+}
+
+/* LISTA DE PRODUTOS: linhas de caderno, com a margem vermelha à esquerda */
+.lista {
+  list-style: none;
+  background-image: linear-gradient(to right, transparent 34px, var(--margem) 34px, var(--margem) 35px, transparent 35px);
+}
+
+.lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0 12px 46px;
+  border-bottom: 1px solid var(--pauta);
+  position: relative;
+}
+
+/* ícone do produto fica antes da margem vermelha */
+.lista li .icone {
+  position: absolute;
+  left: 4px;
+}
+
+/* botões das linhas: Comprei em verde, Editar e Remover só como texto */
+.lista li button {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.lista li button:first-of-type {
+  margin-left: auto; /* empurra os botões para a direita */
+}
+
+.lista li button + button {
+  background: none;
+  color: var(--tinta-suave);
+  text-decoration: underline;
+  padding: 5px 6px;
+}
+
+.lista li button + button:hover {
+  color: var(--tinta);
+}
+
+.lista li button:last-child:hover {
+  color: var(--tomate);
+}
+
+.aviso {
+  color: var(--tinta-suave);
+  font-style: italic;
+  padding: 12px 0;
+}
+
+/* ÍCONE DO PRODUTO (desenhos do Google Material Symbols) */
+.icone {
+  width: 22px;
+  height: 22px;
+  fill: var(--verde); /* cor do desenho */
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* TABELA DO HISTÓRICO: jeito de nota fiscal */
+.tabela-rolagem {
+  overflow-x: auto; /* no celular, a tabela rola para o lado */
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px dashed var(--linha);
+  white-space: nowrap;
+}
+
+.tabela th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tinta-suave);
+  border-bottom: 2px solid var(--tinta);
+}
+
+/* datas, quantidades e preços em fonte de máquina registradora */
+.tabela td:nth-child(1),
+.tabela td:nth-child(3),
+.tabela td:nth-child(5) {
+  font-family: var(--fonte-numero);
+}
+
+.tabela td:nth-child(5) {
+  font-weight: 600;
+}
+
+.tabela td .icone {
+  margin-right: 6px;
+}
+
+.tabela button {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  background: none;
+  color: var(--verde);
+  border: 1px solid var(--verde);
+}
+
+.tabela button:hover {
+  background-color: var(--verde);
+  color: #ffffff;
+}
+
+/* DASHBOARD */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.rotulo {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+.numero {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--tinta);
+  margin-top: 2px;
+}
+
+/* o total gasto em verde */
+.resumo .caixa:first-child .numero {
+  color: var(--verde);
+}
+
+.categorias {
+  list-style: none;
+}
+
+.categorias li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--linha);
+  font-family: var(--fonte-numero);
+  font-size: 0.9rem;
+}
+
+.categorias li:last-child {
+  border-bottom: none;
+}
+
+input[type="month"] {
+  margin-left: 6px;
+}
+
+/* ---------- Partes novas: usuário logado, status, janelas e comparação ---------- */
+
+/* "Olá, Ana Silva · Sair" no topo, numa linha própria à direita */
+.quem {
+  width: 100%;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.quem a {
+  color: var(--tinta-suave);
+}
+
+.quem a:hover {
+  color: var(--tomate);
+}
+
+/* nome da família embaixo do título da Lista */
+.subtitulo {
+  color: var(--tinta-suave);
+  margin: -14px 0 20px;
+}
+
+/* campo que ocupa o espaço que sobrar na linha */
+.campo-largo {
+  flex: 1 1 200px;
+}
+
+/* formulário em linha (tela Minha Família) */
+.form-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 4px;
+}
+
+/* texto do produto na lista: ocupa a linha e empurra os botões */
+.lista li .info {
+  flex: 1 1 220px;
+}
+
+/* observação do produto (RF06) */
+.obs {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--tinta-suave);
+}
+
+/* "adicionado por", "comprado por", data, mercado */
+.meta {
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
+/* etiqueta de status: Pendente / Comprado / Administrador */
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--linha);
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  vertical-align: middle;
+}
+
+.tag-comprado {
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.preco {
+  font-family: var(--fonte-numero);
+  font-weight: 600;
+}
+
+.erro {
+  color: var(--tomate);
+  font-size: 0.85rem;
+  padding-top: 8px;
+}
+
+/* membros da família */
+.membros {
+  list-style: none;
+}
+
+.membros li {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--linha);
+}
+
+/* JANELAS (Comprei e Editar): folha de papel por cima da tela */
+.dialogo {
+  width: min(420px, calc(100% - 32px));
+  margin: auto;
+  padding: 22px;
+  background-color: var(--folha);
+  color: var(--tinta);
+  border: 1px solid var(--linha);
+  border-top: 3px solid var(--tinta);
+}
+
+.dialogo::backdrop {
+  background-color: rgba(31, 42, 36, 0.35); /* escurece o fundo */
+}
+
+.dialogo form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dialogo h3 {
+  font-size: 1.2rem;
+}
+
+.dialogo label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* botão Cancelar: só texto */
+.botao-secundario,
+.botao-secundario:hover {
+  background: none;
+  color: var(--tinta-suave);
+  text-decoration: underline;
+}
+
+/* ÚLTIMOS 6 MESES (RF16): mês | barra | valor */
+.meses {
+  list-style: none;
+  margin-top: 14px;
+}
+
+.meses li {
+  display: grid;
+  grid-template-columns: 70px 1fr 92px; /* colunas fixas: as barras começam e terminam no mesmo lugar */
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-family: var(--fonte-numero);
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.meses li.mes-escolhido {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.barra-fundo {
+  height: 10px;
+  background-color: var(--pauta);
+}
+
+.barra {
+  display: block;
+  height: 100%;
+  background-color: var(--verde);
+}
+
+.meses li span:last-child {
+  text-align: right; /* valores alinhados pela direita, como numa nota */
+}

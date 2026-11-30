@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Compra Fácil</title>
+    <!-- Fontes do Google: Bricolage Grotesque (títulos), Work Sans (texto), IBM Plex Mono (números) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@400;600&family=Work+Sans:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <h1>Compra <span>Fácil</span></h1>
+      <nav class="menu">
+        <a href="lista.html">Lista</a>
+        <a href="historico.html">Histórico</a>
+        <a href="dashboard.html" class="ativo">Dashboard</a>
+        <a href="familia.html">Minha Família</a>
+      </nav>
+      <p class="quem">Olá, <strong id="usuario-logado"></strong> · <a href="#" id="sair">Sair</a></p>
+    </header>
+
+    <main class="conteudo">
+      <h2>Dashboard mensal</h2>
+      <label>Mês: <input id="campo-mes" type="month" /></label>
+
+      <!-- Os números abaixo são preenchidos pelo dashboard.js (RF13) -->
+      <div class="resumo">
+        <div class="caixa">
+          <span class="rotulo">Total gasto</span>
+          <span id="total" class="numero"></span>
+        </div>
+        <div class="caixa">
+          <span class="rotulo">Itens comprados</span>
+          <span id="quantidade-itens" class="numero"></span>
+        </div>
+        <div class="caixa">
+          <span class="rotulo">Pendentes na lista</span>
+          <span id="quantidade-pendentes" class="numero"></span>
+        </div>
+      </div>
+
+      <!-- RF16: comparar com o mês anterior e ver os últimos 6 meses -->
+      <h3>Comparação entre meses</h3>
+      <div class="caixa">
+        <p id="comparacao"></p>
+        <ul id="meses" class="meses"></ul>
+      </div>
+
+      <h3>Gasto por categoria</h3>
+      <div class="caixa">
+        <p id="aviso-vazio" class="aviso" hidden>Nenhuma compra neste mês.</p>
+        <ul id="por-categoria" class="categorias"></ul>
+      </div>
+
+      <!-- RF15: produtos mais comprados -->
+      <h3>Mais comprados (todos os meses)</h3>
+      <div class="caixa">
+        <p id="aviso-mais" class="aviso" hidden>Nenhuma compra registrada ainda.</p>
+        <ul id="mais-comprados" class="categorias"></ul>
+      </div>
+    </main>
+
+    <script src="../../data/dados-iniciais.js"></script>
+    <script src="../js/armazenamento.js"></script>
+    <script src="../js/sessao.js"></script>
+    <script src="../js/calculos.js"></script>
+    <script src="../js/dashboard.js"></script>
+  </body>
+</html>

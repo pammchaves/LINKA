@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minha Família | Compra Fácil</title>
+    <!-- Fontes do Google: Bricolage Grotesque (títulos), Work Sans (texto), IBM Plex Mono (números) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@400;600&family=Work+Sans:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <h1>Compra <span>Fácil</span></h1>
+      <nav class="menu">
+        <a href="lista.html">Lista</a>
+        <a href="historico.html">Histórico</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="familia.html" class="ativo">Minha Família</a>
+      </nav>
+      <p class="quem">Olá, <strong id="usuario-logado"></strong> · <a href="#" id="sair">Sair</a></p>
+    </header>
+
+    <main class="conteudo">
+      <h2>Minha Família</h2>
+
+      <!-- Quem ainda não tem família vê só este bloco (RF03: criar família) -->
+      <div id="sem-familia" class="caixa" hidden>
+        <p>Você ainda não faz parte de uma família.</p>
+        <form id="form-criar" class="form-linha">
+          <input id="campo-nome-familia" class="campo-largo" placeholder="Nome da família (ex: Família Souza)" required />
+          <button>Criar família</button>
+        </form>
+        <p class="aviso">Para entrar na família de outra pessoa, peça ao administrador dela para adicionar o seu e-mail.</p>
+      </div>
+
+      <!-- Quem já tem família vê este bloco -->
+      <div id="com-familia" hidden>
+        <div class="caixa">
+          <span class="rotulo">Família</span>
+          <span id="nome-familia" class="numero"></span>
+        </div>
+
+        <h3>Membros</h3>
+        <div class="caixa">
+          <!-- o familia.js cria um <li> para cada membro -->
+          <ul id="membros" class="membros"></ul>
+
+          <!-- Só o administrador vê este formulário (RF04: adicionar membro) -->
+          <form id="form-membro" class="form-linha" hidden>
+            <input id="campo-email-membro" class="campo-largo" type="email" placeholder="E-mail de quem já tem conta" required />
+            <button>Adicionar membro</button>
+          </form>
+          <p id="erro-membro" class="erro" hidden></p>
+        </div>
+      </div>
+    </main>
+
+    <script src="../../data/dados-iniciais.js"></script>
+    <script src="../js/armazenamento.js"></script>
+    <script src="../js/sessao.js"></script>
+    <script src="../js/calculos.js"></script>
+    <script src="../js/familia.js"></script>
+  </body>
+</html>

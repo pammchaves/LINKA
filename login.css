@@ -1,0 +1,146 @@
+/* Aqui sao as edicoes da pagina de login.
+   Mesmo visual das outras telas: papel de lista de compras e verde de feira. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f4efe4; /* papel amarelado */
+  color: #1f2a24;            /* tinta quase preta */
+  font-family: "Work Sans", "Segoe UI", Arial, sans-serif;
+  padding: 24px 16px;
+}
+
+/* caixa que segura tudo */
+.login-conteiner {
+  width: 100%;
+  max-width: 400px;
+}
+
+.header-content {
+  margin-bottom: 24px;
+}
+
+/* CODIGO DO CARRINHO */
+.cart-icon {
+  width: 64px;          /* Ajuste o tamanho conforme preferir */
+  height: auto;         /* Mantém a proporção sem distorcer */
+  margin: 0 auto 12px;  /* centraliza o carrinho; 12px de distância até o título */
+  display: block;
+}
+
+/* PRIMEIRO TITULO DA PAGINA */
+.header-content h1 {
+  font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+/* COR DA SEGUNDA PARTE DA FRASE */
+.header-content h1 span {
+  color: #2f6b3a;
+}
+
+/* SEGUNDO TITULO DA PAGINA */
+.header-content p {
+  color: #6f6a5e;
+  font-size: 0.95rem;
+}
+
+/* CAIXA DO LOGIN: folha de papel com a borda de cima mais grossa */
+.login-car {
+  width: 100%;
+  background-color: #fffdf8;
+  border: 1px solid #d9d1c0;
+  border-top: 3px solid #1f2a24;
+  padding: 24px;
+}
+
+/* CADA CAMPO */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: #ffffff;
+  border: 1px solid #d9d1c0;
+  border-radius: 3px;
+  color: #1f2a24;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.input-group input:focus {
+  outline: 2px solid #2f6b3a;
+  outline-offset: 1px;
+}
+
+.input-group input::placeholder {
+  color: #a39d8f;
+}
+
+/* BOTAO ENTRAR */
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background-color: #2f6b3a;
+  border: none;
+  border-radius: 3px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.btn-submit:hover {
+  background-color: #234f2b;
+}
+
+/* MENSAGEM DE ERRO (senha errada, e-mail repetido...) */
+.erro {
+  color: #b8432c;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+/* LINKS DE BAIXO */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.link-forgot {
+  color: #6f6a5e;
+}
+
+.link-register {
+  color: #2f6b3a;
+  font-weight: 600;
+}
+
+.link-forgot:hover,
+.link-register:hover {
+  color: #1f2a24;
+}
